@@ -1,4 +1,4 @@
-# NoteMark (MD Editor)
+# MD Editor
 
 A desktop Markdown note app built with Electron + React. Features multiple editing modes, live preview, split view with scroll sync, PDF exports, local/Git timeline, and per-note persistence via SQLite (Prisma).
 
