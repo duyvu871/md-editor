@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@plugin './hero.ts';
+@plugin '@tailwindcss/typography';
+/* Scan renderer source files for class usage */
+@source './**/*.{ts,tsx,js,jsx,html}';
+/* Ensure Tailwind scans HeroUI theme files (path relative to this CSS file) */
+@source '../../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  #root {
+    @apply h-full;
+  }
+
+  html,
+  body {
+    @apply h-full;
+
+    @apply select-none;
+
+    @apply bg-transparent;
+
+    /* Use Fira Code as primary font across the app */
+    font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    @apply antialiased text-foreground;
+
+    @apply overflow-hidden;
+  }
+
+  header {
+    -webkit-app-region: drag;
+  }
+
+  button {
+    -webkit-app-region: no-drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* nền trong suốt để hợp với glass/mica */
+  :root {
+    --sb-track: transparent;
+    --sb-thumb: rgba(255, 255, 255, .25);
+    --sb-thumb-hover: rgba(255, 255, 255, .4);
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    /* auto | thin | none */
+    scrollbar-color: var(--sb-thumb) var(--sb-track);
+  }
+
+  /* WebKit (Chrome/Electron) */
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--sb-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb);
+    border-radius: 8px;
+    border: 2px solid var(--sb-track);
+    /* tạo “khe” nhỏ */
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--sb-thumb-hover);
+  }
+
+  /* chống giật layout khi thanh scroll xuất hiện */
+  .scroll-stable {
+    scrollbar-gutter: stable both-edges;
+  }
+
+  /* Remove focus ring/border from TipTap (ProseMirror) editor */
+  .ProseMirror,
+  .ProseMirror:focus,
+  .ProseMirror-focused {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+  }
+
+  /* Ensure code blocks and inline code use Fira Code */
+  .ProseMirror code,
+  .ProseMirror pre,
+  .prose code,
+  .prose pre code {
+    font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+    font-variant-ligatures: contextual;
+    font-feature-settings: "calt" 1, "liga" 1;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[#555] rounded-md;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+}
+
+html,
+body {
+  background: transparent;
+  border-radius: 16px;
+}
+
+#app-window {
+  border-radius: 16px;
+  overflow: hidden;
+  /* cắt nội dung theo bo góc */
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+  /* tạo bóng mềm */
+  backdrop-filter: blur(20px);
+  /* nếu muốn hiệu ứng kính */
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(1.1);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+}
+
+/* CodeMirror */
+
+.cm-editor {
+  @apply h-full bg-transparent;
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+  font-variant-ligatures: contextual;
+  font-feature-settings: "calt" 1, "liga" 1;
+}
+
+.cm-scroller {
+  font-family: inherit;
+}
+
+.prose-xs {
+  /* font-size: 0.55rem;
+  line-height: 1.05rem; */
+  @apply text-xs leading-tight;
+}

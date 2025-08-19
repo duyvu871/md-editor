@@ -1,0 +1,57 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install and typecheck NoteMark deps",
+			"type": "shell",
+			"command": "npm install && npm run typecheck",
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Install new deps and typecheck",
+			"type": "shell",
+			"command": "npm install && npm run typecheck",
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Typecheck after fixes",
+			"type": "shell",
+			"command": "npm run typecheck",
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Install deps after Tailwind v4 upgrade",
+			"type": "shell",
+			"command": "npm install",
+			"problemMatcher": []
+		},
+		{
+			"label": "Typecheck after Tailwind v4 upgrade",
+			"type": "shell",
+			"command": "npm run typecheck",
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Run dev after HeroUI styling",
+			"type": "shell",
+			"command": "npm run dev",
+			"problemMatcher": []
+		},
+		{
+			"label": "Typecheck after adding TiptapToolbar",
+			"type": "shell",
+			"command": "npm run typecheck",
+			"problemMatcher": [
+				"$tsc"
+			]
+		}
+	]
+}

@@ -1,0 +1,63 @@
+// SQLite + Prisma schema for exported files and notes metadata
+// Run: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "darwin-arm64", "windows"] 
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  summary   String?  // optional description/preview
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  // optional filesystem path if persisted to disk as markdown
+  path      String?  @unique
+
+  exports   Export[]
+  timeline  TimelineEvent[]
+}
+
+model Export {
+  id        String   @id @default(cuid())
+  type      String   // e.g., 'pdf', 'docx'
+  path      String   // absolute file path on disk
+  size      Int?
+  noteId    String
+  createdAt DateTime @default(now())
+
+  note      Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@index([type])
+  @@index([createdAt])
+}
+
+/// Unified timeline events (Local History + Git History)
+model TimelineEvent {
+  id        String       @id @default(cuid())
+  filePath  String       // absolute file path
+  kind      String       // 'local' | 'git'
+  ts        DateTime     // event timestamp
+  // Optional metadata
+  metaMessage String?
+  metaAuthor  String?
+  sha         String?    // git commit hash (for kind = git)
+  baseHash    String?    // content hash of base when computing patch (local)
+  patch       String?    // diff-match-patch text (local)
+
+  // Optional association to Note if this file is tracked as a Note
+  noteId    String?
+  note      Note?        @relation(fields: [noteId], references: [id], onDelete: SetNull)
+
+  @@index([filePath])
+  @@index([ts])
+  @@index([kind])
+}
